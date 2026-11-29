@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import smashPointLogo from '@/assets/mlogo.png'
+import { SmashKaroLogo } from '@/components/branding/SmashKaroLogo'
 
 export type AppIconName = 'home' | 'trophy' | 'clipboard' | 'bracket' | 'bell' | 'user' | 'menu' | 'plus' | 'users' | 'calendar'
 
@@ -32,7 +32,7 @@ export const MobileAppHeader = ({ brand, section, homeTo, notificationsTo, unrea
     <div className="mobile-app-header-inner">
       {showBack && <button type="button" className="mobile-back-button" onClick={goBack} aria-label="Go back"><span aria-hidden="true">‹</span></button>}
       <Link to={homeTo} className="mobile-brand" aria-label={`${brand} home`}>
-        <img src={smashPointLogo} alt={brand} />
+        <SmashKaroLogo />
         <span><small>{section}</small></span>
       </Link>
       <div className="mobile-header-actions">
