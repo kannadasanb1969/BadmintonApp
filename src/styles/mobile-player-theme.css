@@ -1,0 +1,107 @@
+/*
+ * SmashKaro Player web theme — derived from
+ * smashpoint-player-mobile/src/theme/{colors,radius,typography}.ts
+ * Keep mobile and web token values synchronized.
+ * Scoped to app shells: marketing/auth screens retain their existing
+ * dedicated artwork until those screens are reviewed individually.
+ */
+:root {
+  --sk-primary-dark: #0B4A35;
+  --sk-primary: #0F7A4F;
+  --sk-sport: #119B5B;
+  --sk-lime: #8AE234;
+  --sk-background: #F5F7F6;
+  --sk-surface: #FFFFFF;
+  --sk-surface-tint: #EEF7F2;
+  --sk-text: #12211B;
+  --sk-secondary: #687871;
+  --sk-muted: #8C9893;
+  --sk-border: #DCE5E1;
+  --sk-success: #1B9C62;
+  --sk-warning: #F2A33A;
+  --sk-error: #D94C4C;
+  --sk-info: #3B82C4;
+  --sk-radius-sm: 8px;
+  --sk-radius-md: 16px;
+  --sk-radius-lg: 22px;
+}
+
+/* App frame, browser header and responsive bottom navigation */
+.mobile-app-shell {
+  background: var(--sk-background);
+  background-image: none;
+  color: var(--sk-text);
+}
+.mobile-app-shell .mobile-app-header {
+  background: rgb(255 255 255 / 94%);
+  border-color: var(--sk-border);
+  box-shadow: 0 1px 12px rgb(11 74 53 / 5%);
+}
+.mobile-app-shell .mobile-brand,
+.mobile-app-shell .mobile-app-header .mobile-brand small,
+.mobile-app-shell .mobile-logout-button,
+.mobile-app-shell .mobile-notification-button,
+.mobile-app-shell .mobile-back-button {
+  color: var(--sk-text);
+}
+.mobile-app-shell .mobile-logout-button {
+  border-color: var(--sk-border);
+}
+.mobile-app-shell .mobile-logout-button:hover,
+.mobile-app-shell .mobile-back-button:hover,
+.mobile-app-shell .mobile-notification-button:hover {
+  background: var(--sk-surface-tint);
+  border-color: var(--sk-primary);
+  color: var(--sk-primary);
+}
+.mobile-app-shell .mobile-bottom-navigation {
+  background: rgb(255 255 255 / 96%);
+  border-color: var(--sk-border);
+  box-shadow: 0 -6px 24px rgb(11 74 53 / 7%);
+}
+.mobile-app-shell .mobile-bottom-navigation a {
+  color: var(--sk-secondary);
+}
+.mobile-app-shell .mobile-bottom-navigation a.is-active {
+  color: var(--sk-primary);
+  background: var(--sk-surface-tint);
+}
+
+/* Shared primitives: match Player mobile cards and buttons */
+.mobile-app-shell .mobile-card {
+  background: var(--sk-surface);
+  border-color: var(--sk-border);
+  color: var(--sk-text);
+  border-radius: var(--sk-radius-lg);
+  box-shadow: 0 3px 14px rgb(11 74 53 / 5%);
+}
+.mobile-app-shell .mobile-primary-button {
+  background: var(--sk-primary);
+  color: white;
+  border-radius: var(--sk-radius-md);
+}
+.mobile-app-shell .mobile-primary-button:hover {
+  background: var(--sk-primary-dark);
+}
+.mobile-app-shell .mobile-secondary-button {
+  background: white;
+  color: var(--sk-primary-dark);
+  border-color: var(--sk-border);
+  border-radius: var(--sk-radius-md);
+}
+.mobile-app-shell .mobile-secondary-button:hover {
+  background: var(--sk-surface-tint);
+  border-color: var(--sk-primary);
+}
+.mobile-app-shell :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus-visible,
+.mobile-app-shell :where(button, a):focus-visible {
+  outline-color: var(--sk-primary);
+}
+.mobile-app-shell :where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--sk-primary);
+}
+
+/* Keep dark photo/hero components intact; their white text is intentional.
+ * Screen-specific dark backgrounds and hard-coded Tailwind colors should
+ * be migrated in separate, visually verified changes.
+ */
