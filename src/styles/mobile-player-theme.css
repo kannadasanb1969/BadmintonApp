@@ -105,3 +105,75 @@
  * Screen-specific dark backgrounds and hard-coded Tailwind colors should
  * be migrated in separate, visually verified changes.
  */
+
+/* Expo Player Home visual parity. These classes are scoped and are
+   intentionally independent of existing dark marketing/auth artwork. */
+.mobile-app-shell .mobile-bottom-navigation a .mobile-nav-active-dot {
+  width: 4px;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #078A0B;
+  opacity: 0;
+}
+.mobile-app-shell .mobile-bottom-navigation a.is-active .mobile-nav-active-dot { opacity: 1; }
+.mobile-app-shell .mobile-bottom-navigation a.is-active { color: #078A0B; background: transparent; }
+.mobile-app-shell .mobile-bottom-navigation a { gap: 0; font-size: 9px; }
+.mobile-app-shell .mobile-bottom-navigation { padding: 8px 12px max(3px, env(safe-area-inset-bottom)); }
+.mobile-app-shell .mobile-bottom-navigation a svg { width: 24px; height: 24px; }
+.mobile-app-shell .mobile-app-content { padding-bottom: 95px; }
+.sk-player-home { color: #10161C; background: #F5F7F6; }
+.sk-home-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.sk-home-top > div:first-child { flex: 1; }
+.sk-home-brand { margin: 0; font-size: 29px; line-height: 1.1; font-weight: 900; letter-spacing: -1px; color: #10151B; }
+.sk-home-brand span { color: #078A0B; }
+.sk-home-tagline { font-size: 9px; letter-spacing: 2.2px; color: #6B7076; margin-top: 2px; }
+.sk-home-notification { width: 44px; height: 44px; display: grid; place-items: center; color: #111A20; position: relative; }
+.sk-unread-dot { position: absolute; right: 9px; top: 7px; width: 9px; height: 9px; border: 1.5px solid white; background: #FF4349; border-radius: 50%; }
+.sk-home-avatar { width: 40px; height: 40px; border-radius: 50%; background: #EAFBEA; color: #078A0B; display: grid; place-items: center; font-weight: 800; text-decoration: none; }
+.sk-home-location { margin-bottom: 12px; }
+.sk-location-button { padding: 9px 13px; border: 1px solid #DCE5E1; color: #0B4A35; border-radius: 18px; background: #fff; font-size: 12px; font-weight: 700; }
+.sk-location-button span { margin-left: 9px; }
+.sk-location-panel { margin-top: 9px; max-width: 650px; }
+.sk-home-hero { display: flex; align-items: center; min-height: 178px; border-radius: 17px; background-size: cover; background-position: center; overflow: hidden; }
+.sk-home-hero-copy { background: rgba(0,45,28,.58); color: white; width: min(76%, 520px); padding: 17px; }
+.sk-home-eyebrow { color: #B2E874; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; }
+.sk-home-hero h1 { font-weight: 900; font-size: clamp(24px,3vw,35px); line-height: 1.2; margin: 8px 0; }
+.sk-home-hero-copy > p:not(.sk-home-eyebrow) { color: #E0EEE7; font-size: 13px; }
+.sk-profile-link { display: inline-block; margin-top: 10px; font-size: 12px; color: #D8FAE6; font-weight: 700; }
+.sk-home-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+.sk-home-action { position: relative; min-width: 0; min-height: 155px; padding: 11px; border-radius: 15px; display: flex; flex-direction: column; text-decoration: none; }
+.sk-home-action-icon { display: grid; place-items: center; width: 40px; height: 40px; background: rgb(255 255 255 / .55); border-radius: 11px; margin-bottom: 10px; }
+.sk-home-action strong { color: #11171C; font-size: 13px; font-weight: 800; }
+.sk-home-action small { color: #5C6368; font-size: 11px; line-height: 1.45; margin: 5px 0 26px; }
+.sk-home-action-arrow { position: absolute; right: 10px; bottom: 10px; width: 25px; height: 25px; display: grid; place-items: center; background: rgb(255 255 255 / .5); border-radius: 50%; }
+.sk-home-section { margin-top: 22px; }
+.sk-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.sk-section-heading h2 { margin: 0; font-size: 19px; line-height: 1.3; color: #10161C; font-weight: 900; letter-spacing: -.5px; }
+.sk-section-heading a, .sk-section-heading button { border: 0; background: transparent; color: #078A0B; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.sk-section-subtitle { color: #667770; font-size: 12px; line-height: 18px; margin-bottom: 10px; }
+.sk-home-event-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 10px; }
+.sk-home-event { min-width: 0; display: flex; gap: 11px; padding: 10px; background: white; color: #10161C; border-radius: 17px; text-decoration: none; box-shadow: 0 3px 10px rgb(36 62 46 / 4%); }
+.sk-home-event-thumb { width: 34%; min-width: 85px; min-height: 166px; border-radius: 12px; background: linear-gradient(145deg,#0B4A35,#119B5B); display: grid; place-items: center; font-size: 38px; }
+.sk-home-event-thumb.sk-game-thumb { background: linear-gradient(145deg,#EAFBEA,#B6E5C1); }
+.sk-home-event-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: start; gap: 5px; }
+.sk-home-event-copy strong { color: #10161C; font-size: 14px; font-weight: 800; }
+.sk-home-event-copy small { color: #6A7176; font-size: 11px; line-height: 1.5; }
+.sk-home-event-badge { font-size: 10px; color: #166A25; background: #DBFAD7; padding: 4px 6px; border-radius: 5px; font-weight: 700; }
+.sk-home-event-open { margin-top: auto; align-self: end; padding: 8px 12px; color: #078A0B; background: #E8F8E7; border-radius: 18px; font-size: 11px; font-weight: 800; }
+.sk-home-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 11px; }
+.sk-home-filters button { min-height: 36px; border: 0; padding: 0 17px; border-radius: 20px; color: #252C31; background: #EDF1F2; font-size: 12px; font-weight: 600; }
+.sk-home-filters button.is-active { color: white; background: #078A0B; }
+.sk-home-state { background: white; padding: 22px; border-radius: 16px; color: #253A30; font-size: 14px; text-align: center; }
+.sk-home-state button, .sk-home-state a { color: #078A0B; font-weight: 700; }
+.sk-home-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sk-home-links a { color: #22612B; background: #EAF6EB; min-height: 44px; display: inline-flex; align-items: center; border-radius: 12px; padding: 0 10px; font-size: 12px; font-weight: 700; text-decoration: none; }
+@media (min-width: 768px) {
+  .sk-player-home { padding-bottom: 40px; }
+  .sk-home-actions { gap: 14px; }
+}
+@media (max-width: 390px) {
+  .sk-home-hero-copy { width: 88%; }
+  .sk-home-action strong { font-size: 12px; }
+  .sk-home-action small { font-size: 10px; }
+}
