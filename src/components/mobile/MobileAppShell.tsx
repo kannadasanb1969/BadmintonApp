@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import smashPointLogo from '@/assets/mlogo.png'
 
-export type AppIconName = 'home' | 'trophy' | 'clipboard' | 'bracket' | 'bell' | 'user' | 'menu' | 'plus'
+export type AppIconName = 'home' | 'trophy' | 'clipboard' | 'bracket' | 'bell' | 'user' | 'menu' | 'plus' | 'users' | 'calendar'
 
 export const AppIcon = ({ name, className = 'h-5 w-5' }: { name: AppIconName; className?: string }) => {
   const paths: Record<AppIconName, ReactNode> = {
@@ -12,6 +12,8 @@ export const AppIcon = ({ name, className = 'h-5 w-5' }: { name: AppIconName; cl
     bracket: <path d="M4 4h4v4H6v2h4v4H6v2h2v4H4m16-16h-4v4h2v2h-4v4h4v2h-2v4h4" />,
     bell: <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 22h4" />,
     user: <path d="M20 21a8 8 0 0 0-16 0m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />,
+    users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></>,
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
     plus: <path d="M12 5v14M5 12h14" />,
   }
@@ -58,7 +60,7 @@ export const MobileBottomNavigation = ({ items }: { items: MobileNavItem[] }) =>
     <nav className="mobile-bottom-navigation" aria-label="Primary navigation">
       {items.map((item) => {
         const active = item.match ? item.match(pathname) : pathname === item.to || pathname.startsWith(`${item.to}/`)
-        return <Link key={item.to} to={item.to} aria-label={item.label} className={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}><AppIcon name={item.icon} /><span>{item.mobileLabel ?? item.label}</span></Link>
+        return <Link key={item.to} to={item.to} aria-label={item.label} className={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}><AppIcon name={item.icon} /><span>{item.mobileLabel ?? item.label}</span><span aria-hidden="true" className="mobile-nav-active-dot" /></Link>
       })}
     </nav>
   )
