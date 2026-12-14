@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import LoginForm from '@/features/auth/components/LoginForm'
 import loginBackdrop from '@/assets/mobile-court.webp'
+import SiteFooter from '@/components/common/SiteFooter'
 
 const LoginPage = () => {
   const [adminMode, setAdminMode] = useState(false)
@@ -12,6 +13,7 @@ const LoginPage = () => {
           <p>{adminMode ? 'Use your registered admin number to continue.' : 'Choose how you want to continue'}</p>
         </header>
         <LoginForm adminMode={adminMode} onToggleAdmin={() => setAdminMode(value => !value)} />
+        <SiteFooter />
       </div>
     </main>
   )
