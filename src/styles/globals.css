@@ -565,3 +565,9 @@
     .player-info-grid > p { @apply rounded-xl px-3 py-2.5; }
   }
 }
+
+/* Public legal footer (Privacy Policy / account deletion) */
+.site-footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; width: min(100%, 30rem); margin: 1.1rem auto 0; padding: .6rem 0; font-size: .72rem; color: #5b6b62; }
+.site-footer a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer-dark { color: #c9d4ce; }
+.site-footer-dark a { color: #e6f6c8; }

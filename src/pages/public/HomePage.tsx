@@ -2,6 +2,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useNavigate } from 'react-router-dom'
 import shuttlecockImage from '@/assets/shuttlecock.png'
 import smashPointLogo from '@/assets/mlogo.png'
+import SiteFooter from '@/components/common/SiteFooter'
 
 const HomePage = () => {
   const { user } = useAuthStore()
@@ -51,6 +52,7 @@ const HomePage = () => {
             <span aria-hidden="true">→</span>
           </button>
           <p className="home-sign-in">Already have an account? <button onClick={handleGoToDashboard}>Sign in</button></p>
+          <SiteFooter className="site-footer-dark" />
         </section>
       </main>
     )
@@ -72,6 +74,7 @@ const HomePage = () => {
             <span>Go to Dashboard</span>
             <span aria-hidden="true">→</span>
           </button>
+          <SiteFooter className="site-footer-dark" />
         </div>
       </main>
     </div>
