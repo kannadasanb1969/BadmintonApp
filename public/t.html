@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badminton tournament | SmashKaro</title>
+  <meta name="description" content="View this badminton tournament and register on the SmashKaro app.">
+  <meta name="robots" content="noindex">
+  <meta property="og:site_name" content="SmashKaro">
+  <meta property="og:title" content="You’re invited to a badminton tournament">
+  <meta property="og:description" content="View the details and register on the SmashKaro app.">
+  <meta property="og:image" content="https://smashkaro.com/smashkaro-icon.png">
+  <link rel="icon" href="/smashkaro-icon.png" type="image/png">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #17241c; background: #f1fcf6; }
+    main { box-sizing: border-box; width: 100%; max-width: 24rem; margin: 1.25rem; padding: 2rem 1.5rem; text-align: center; background: #fff; border: 1px solid #d3ebdd; border-radius: 1.25rem; }
+    img { width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; }
+    h1 { margin: 1rem 0 .5rem; font-size: 1.5rem; line-height: 1.25; color: #005c3e; }
+    p { margin: 0 0 1.25rem; color: #4d6357; }
+    .button { display: block; margin-top: .75rem; padding: .85rem 1rem; border-radius: .9rem; font-weight: 700; text-decoration: none; color: #005c3e; background: #d1f5df; }
+    .primary { color: #fff; background: #007a45; }
+    .note { margin: 1rem 0 0; font-size: .9rem; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <img src="/smashkaro-icon.png" alt="SmashKaro">
+  <h1 id="title">Badminton tournament</h1>
+  <p id="copy">View the details and register on the SmashKaro app.</p>
+  <a id="open" class="button primary" hidden>Open in SmashKaro</a>
+  <a id="install" class="button" hidden>Install from Google Play</a>
+  <p id="soon" class="note" hidden>Don’t have the app? SmashKaro is coming soon to Google Play.</p>
+  <noscript><p class="note">Turn on JavaScript to open this tournament in the app.</p></noscript>
+</main>
+<script>
+  (function () {
+    // Set to true once SmashKaro Player is live on Google Play. People without the app then go straight to the store.
+    var ON_GOOGLE_PLAY = false;
+    var PACKAGE = 'com.smashpoint.mobile';
+
+    var show = function (id) { document.getElementById(id).hidden = false; };
+    var query = new URLSearchParams(location.search);
+    var id = query.get('id') || '';
+    if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) {
+      document.getElementById('title').textContent = 'This link isn’t complete';
+      document.getElementById('copy').textContent = 'Ask the person who shared it to send the tournament link again.';
+      return;
+    }
+
+    // Google Play passes the referrer to the app, which opens this tournament after the first sign-in.
+    var store = 'https://play.google.com/store/apps/details?id=' + PACKAGE + '&referrer=' + encodeURIComponent('tournament=' + id);
+    var android = /Android/i.test(navigator.userAgent);
+    var appMissing = query.get('app') === 'missing';
+    var fallback = ON_GOOGLE_PLAY ? store : location.origin + '/t?id=' + id + '&app=missing';
+    var appLink = android
+      ? 'intent://tournament/' + id + '#Intent;scheme=smashpoint;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'
+      : 'smashpoint://tournament/' + id;
+
+    document.getElementById('open').href = appLink;
+    document.getElementById('install').href = store;
+    show('open');
+    show(ON_GOOGLE_PLAY ? 'install' : 'soon');
+    if (appMissing) document.getElementById('copy').textContent = 'SmashKaro isn’t installed on this phone yet.';
+
+    // Open the app without a tap, once per visit. Browsers inside other apps can't follow app links, so they keep the button.
+    var opened = 'opened-' + id;
+    if (!android || appMissing || /; wv\)/.test(navigator.userAgent)) return;
+    try {
+      if (sessionStorage.getItem(opened)) return;
+      sessionStorage.setItem(opened, '1');
+    } catch (e) { return; }
+    location.href = appLink;
+  })();
+</script>
+</body>
+</html>
